@@ -39,7 +39,8 @@ mkdir -p public/media
 cp cypress/videos/login.cy.js.mp4 public/media/login-e2e.mp4
 ```
 
-Alternatively, maintainers can manually run **Cypress regression** from the Actions tab and download
+Alternatively, maintainers can manually run **Cypress regression** from the Actions tab with
+**Record the login suite for the recruiter demo** enabled and download
 the `cypress-demo-recording` artifact. Copy its MP4 to the same path and commit it to update the demo.
 Only this maintainer recording step runs tests in CI; watching the published demo never does.
 

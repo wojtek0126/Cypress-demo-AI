@@ -5,6 +5,11 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+    inputs:
+      record_demo:
+        description: Record the login suite for the recruiter demo
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -25,10 +30,10 @@ jobs:
       - name: Run Cypress regression tests
         uses: cypress-io/github-action@v6
         with:
-          command: ${{ github.event_name == 'workflow_dispatch' && 'npm run demo:record' || 'npm test' }}
+          command: ${{ inputs.record_demo && 'npm run demo:record' || 'npm test' }}
 
       - name: Upload recruiter demo recording
-        if: success() && github.event_name == 'workflow_dispatch'
+        if: success() && inputs.record_demo
         uses: actions/upload-artifact@v4
         with:
           name: cypress-demo-recording
