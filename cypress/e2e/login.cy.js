@@ -50,7 +50,13 @@ describe('Basic form testing - login screen', () => {
     ['plainaddress', 'missing-at.com', 'user@', 'user@domain', '@domain.com', 'user name@domain.com'].forEach(
       (email) => {
         it(`TC05 rejects invalid email format: "${email}"`, () => {
-          fillAndSubmit(email, VALID_PASSWORD);
+          if (email.includes(' ')) {
+            // Chrome strips trailing spaces during typing; paste the complete invalid address.
+            cy.get('[data-cy=email]').invoke('val', email).trigger('input');
+            fillAndSubmit(undefined, VALID_PASSWORD);
+          } else {
+            fillAndSubmit(email, VALID_PASSWORD);
+          }
           cy.get('[data-cy=email-error]').should('have.text', 'Email format is invalid');
           cy.get('[data-cy=password-error]').should('be.empty');
           expectStayOnLogin();

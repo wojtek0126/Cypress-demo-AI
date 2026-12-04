@@ -5,6 +5,11 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+    inputs:
+      record_demo:
+        description: Record the login suite for the recruiter demo
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -25,9 +30,15 @@ jobs:
       - name: Run Cypress regression tests
         uses: cypress-io/github-action@v6
         with:
-          start: npm start
-          wait-on: 'http://localhost:8080'
-          browser: chrome
+          command: ${{ inputs.record_demo && 'npm run demo:record' || 'npm test' }}
+
+      - name: Upload recruiter demo recording
+        if: success() && inputs.record_demo
+        uses: actions/upload-artifact@v4
+        with:
+          name: cypress-demo-recording
+          path: cypress/videos/login.cy.js.mp4
+          if-no-files-found: error
 
       - name: Upload screenshots on failure
         if: failure()
