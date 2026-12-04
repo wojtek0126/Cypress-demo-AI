@@ -26,7 +26,6 @@ jobs:
         uses: cypress-io/github-action@v6
         with:
           command: ${{ github.event_name == 'workflow_dispatch' && 'npm run demo:record' || 'npm test' }}
-          browser: chrome
 
       - name: Upload recruiter demo recording
         if: success() && github.event_name == 'workflow_dispatch'
