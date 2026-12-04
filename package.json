@@ -7,7 +7,8 @@
     "start": "http-server public -p 8080 -c-1 --silent",
     "cy:open": "cypress open",
     "cy:run": "cypress run",
-    "test": "start-server-and-test start http://localhost:8080 cy:run"
+    "test": "start-server-and-test start http://127.0.0.1:8080 cy:run",
+    "demo:record": "start-server-and-test start http://127.0.0.1:8080 'cypress run --browser chrome --config video=true'"
   },
   "license": "MIT",
   "engines": {
