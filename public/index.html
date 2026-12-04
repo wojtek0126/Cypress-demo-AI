@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Basic form testing</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="card">
+    <h1>Basic form testing</h1>
+    <h2>Login</h2>
+    <form id="login-form" novalidate>
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="username" data-cy="email" />
+        <p class="error" id="email-error" data-cy="email-error" role="alert"></p>
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" data-cy="password" />
+        <p class="error" id="password-error" data-cy="password-error" role="alert"></p>
+      </div>
+      <button type="submit" data-cy="submit">Submit</button>
+    </form>
+  </main>
+  <script src="validation.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "name": "basic-form-testing",
+  "version": "1.0.0",
+  "description": "Basic form testing - small QA demo app for Lokey recruitment with Cypress regression tests",
+  "private": true,
+  "scripts": {
+    "start": "http-server public -p 8080 -c-1 --silent",
+    "cy:open": "cypress open",
+    "cy:run": "cypress run",
+    "test": "start-server-and-test start http://localhost:8080 cy:run"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "cypress": "^16.5.0",
+    "http-server": "^14.1.1",
+    "start-server-and-test": "^3.0.13"
+  }
+}
